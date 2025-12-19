@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanEase - Smart Issue Reporting System</title>
+  
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    
+    .hero-section {
+      background: url('img/civic.png') center/cover no-repeat;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+   
+      transition: filter 0.6s ease;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+
+    .hero-section:hover {
+      filter: brightness(1.05);
+    }
+
+    .hero-section .container {
+      position: relative;
+      z-index: 1;
+      color: white;
+    }
+
+    .hero-section h1,
+    .hero-section p {
+      color: white;
+    }
+
+    .hero-section .btn {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    
+    .how-section {
+      background: url('img/civic2.jpg') center/cover no-repeat fixed;
+      position: relative;
+      padding: 100px 0;
+      color: white;
+    }
+
+    .how-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .how-section .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .how-section h2 {
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .how-section .bg-white {
+      background: rgba(255, 255, 255, 0.9) !important;
+      color: #000;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fas fa-city me-2"></i>UrbanEase
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="report.html">Report Issue</a></li>
+          <li class="nav-item"><a class="nav-link" href="track.html">Track Complaint</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="awareness.html">Awareness page</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fas fa-user"></i> Account
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="login.html">Login</a></li>
+              <li><a class="dropdown-item" href="register.html">Register</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section id="home" class="hero-section text-black d-flex align-items-center bg-body-tertiary">
+    <div class="container text-center">
+      <h1 class="display-4 fw-bold">Smart Civic Issue Reporting</h1>
+      <p class="lead mb-4">Report issues instantly. Track progress. Build a better community together.</p>
+
+      
+    
+      <a href="track.html" class="btn btn-outline-light btn-lg me-3">
+        <i class="fas fa"></i> Track Complaint
+      </a>
+      <a href="report.html" class="btn btn-danger btn-lg me-3">
+        <i class="fas fa"></i> Report Issue
+      </a>
+
+      <br><br>
+      <p class="fw-semibold mb-4">Join our community to make your city cleaner, greener, and better connected!</p>
+
+     
+      <a href="volunteer.html" class="btn btn-success btn-lg">
+        Become a Volunteer <i class="fas fa"></i>
+      </a>
+    </div>
+  </section>
+<br><br>
+ 
+  <section class="how-section text-center">
+    <div class="container">
+      <h2 class="fw-bold mb-5">How UrbanEase Works</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4 bg-white shadow-sm rounded">
+            <i class="fas fa-camera fa-3x text-primary mb-3"></i>
+            <h5>Snap & Report</h5>
+            <p class="text-muted">Take a photo, add description and location.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white shadow-sm rounded">
+            <i class="fas fa-route fa-3x text-success mb-3"></i>
+            <h5>Auto-Route</h5>
+            <p class="text-muted">AI routes complaints to the right department.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white shadow-sm rounded">
+            <i class="fas fa-bell fa-3x text-warning mb-3"></i>
+            <h5>Real-time Updates</h5>
+            <p class="text-muted">Get notified when complaint status changes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <br><br>
+
+  
+  <footer class="bg-dark text-light pt-5">
+    <div class="container">
+      <hr class="border-secondary">
+      <div class="row justify-content-center text-center">
+        <div class="col-md-6">
+          <h4>Municipal helpline numbers</h4>
+          <p class="mb-1"><i class="fas fa-phone text-danger"></i> Municipal Office: 2251616</p>
+          <p class="mb-1"><i class="fas fa-phone text-primary"></i> Municipal Commissioner: 2258312</p>
+          <p class="mb-0"><i class="fas fa-phone text-success"></i> Municipal Helpline: 14420</p>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-12 text-center">
+          <p>&copy; 2025 UrbanEase. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-guard.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <style>
+    .stat-card {
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .stat-icon {
+      flex-shrink: 0;
+    }
+    .stat-details h2 {
+      font-size: 1.8rem;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <section class="py-5 min-vh-100">
+    <div class="container-fluid">
+ 
+  
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top ">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fas fa-city me-2"></i>UrbanEase
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="report.html">Report Issue</a></li>
+          <li class="nav-item"><a class="nav-link" href="track.html">Track Complaint</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class ="nav-item"><a class="nav-link" href="awareness.html">Awareness page</a></li>
+          <li class ="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fas fa-user"></i> Account
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="login.html">Login</a></li>
+              <li><a class="dropdown-item" href="register.html">Register</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <br><br><br>
+     
+
+      <div class="row g-4 mb-5">
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card bg-primary text-white h-100">
+            <div class="stat-icon">
+              <i class="fas fa-exclamation-triangle fa-2x"></i>
+            </div>
+            <div class="stat-details">
+              <h2 id="totalComplaints" class="fw-bold">1,247</h2>
+              <p class="mb-0 opacity-75">Total Complaints</p>
+              <small class="opacity-50">All time</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card bg-warning text-white h-100">
+            <div class="stat-icon">
+              <i class="fas fa-clock fa-2x"></i>
+            </div>
+            <div class="stat-details">
+              <h2 id="pendingComplaints" class="fw-bold">89</h2>
+              <p class="mb-0">Pending Review</p>
+              <small class="opacity-75">Awaiting action</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card bg-info text-white h-100">
+            <div class="stat-icon">
+              <i class="fas fa-cogs fa-2x"></i>
+            </div>
+            <div class="stat-details">
+              <h2 id="inProgressComplaints" class="fw-bold">156</h2>
+              <p class="mb-0 opacity-75">In Progress</p>
+              <small class="opacity-50">Being worked on</small>
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+          <div class="stat-card bg-success text-white h-100">
+            <div class="stat-icon">
+              <i class="fas fa-check fa-2x"></i>
+            </div>
+            <div class="stat-details">
+              <h2 id="resolvedComplaints" class="fw-white">1,002</h2>
+              <p class="mb-0 opacity-75">Resolved</p>
+              <small class="opacity-50">Successfully completed</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="row">
+        <div class="col-12">
+          <div class="card border-0 shadow">
+            <div class="card-header bg-white border-bottom">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                  <i class="fas fa-list me-2 text-primary"></i>Recent Complaints in Your Area
+                </h5>
+                <div class="btn-group" role="group">
+                  <button class="btn btn-outline-primary btn-sm">
+                    <i class="fas fa-filter me-1"></i>Filter
+                  </button>
+                  <button class="btn btn-outline-success btn-sm">
+                    <i class="fas fa-download me-1"></i>Export
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="bg-light">
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Issue Type</th>
+                      <th>Location</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentComplaintsTable">
+                    <tr>
+                      <td><strong class="text-primary">CC2025001</strong></td>
+                      <td><i class="fas fa-road text-danger me-2"></i>Potholes</td>
+                      <td>Main Street, Ward 12</td>
+                      <td><span class="badge bg-danger">High</span></td>
+                      <td><span class="badge bg-warning">In Progress</span></td>
+                      <td>Jan 15, 2025</td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-primary">CC2025002</strong></td>
+                      <td><i class="fas fa-lightbulb text-warning me-2"></i>Street Light</td>
+                      <td>Near Government Hospital, Ward 8</td>
+                      <td><span class="badge bg-warning">Medium</span></td>
+                      <td><span class="badge bg-success">Resolved</span></td>
+                      <td>Jan 14, 2025</td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><strong class="text-primary">CC2025003</strong></td>
+                      <td><i class="fas fa-trash text-success me-2"></i>Garbage</td>
+                      <td>Fish Market , Ward 5</td>
+                      <td><span class="badge bg-success">Low</span></td>
+                      <td><span class="badge bg-danger">Pending</span></td>
+                      <td>Jan 13, 2025</td>
+                      <td>
+                        <button class="btn btn-sm btn-outline-primary">
+                          <i class="fas fa-eye"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+        </section>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/complaints.js"></script>
+  <script src="js/dashboard.js"></script>
+
+
+  <footer class="bg-dark text-white text-center py-3 mt-auto">
+    © 2025 UrbanEase. All rights reserved.
+  </footer>
+</body>
+</html>

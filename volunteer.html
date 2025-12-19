@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer Portal - UrbanEase</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+   
+    .hero-section {
+      height: 100vh;
+      background: url('img/vol.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+    .hero-section .container {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-section h1 { font-size: 3rem; font-weight: bold; }
+    .hero-section p { font-size: 1.25rem; }
+
+   
+    .card:hover {
+      transform: translateY(-5px);
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    
+    .btn-gradient-green { 
+      background: linear-gradient(45deg,#28a745,#85e085); 
+      color:white; 
+      border:none;
+    }
+    .btn-gradient-green:hover { 
+      background: linear-gradient(45deg,#1e7e34,#5cd65c);
+    }
+
+    .btn-gradient-yellow { 
+      background: linear-gradient(45deg,#ffc107,#ffe680); 
+      color:white; 
+      border:none;
+    }
+    .btn-gradient-yellow:hover { 
+      background: linear-gradient(45deg,#e0a800,#ffdd59);
+    }
+
+    .btn-gradient-red { 
+      background: linear-gradient(45deg,#dc3545,#ff6b6b); 
+      color:white; 
+      border:none;
+    }
+    .btn-gradient-red:hover { 
+      background: linear-gradient(45deg,#c82333,#ff4d4d);
+    }
+
+  
+    .volunteer-card {
+      background: linear-gradient(135deg,#6a11cb,#2575fc);
+      color:white;
+      padding:20px;
+      border-radius:15px;
+      transition: transform 0.3s;
+    }
+    .volunteer-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .volunteer-card img {
+      border: 3px solid white;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fas fa-city me-2"></i>UrbanEase
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="report.html">Report Issue</a></li>
+          <li class="nav-item"><a class="nav-link" href="track.html">Track Complaint</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="awareness.html">Awareness</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fas fa-user"></i> Account
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="login.html">Login</a></li>
+              <li><a class="dropdown-item" href="register.html">Register</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="fw-bold">Volunteer Portal</h1>
+      <p class="lead mb-4">Join hands with us to make your city cleaner, greener, and healthier!</p>
+      <button class="btn btn-success btn-lg" data-bs-toggle="modal" data-bs-target="#volunteerModal">
+         <i class="fas fa-handshake me-2"></i> Join our community
+      </button>
+    </div>
+  </section>
+
+  
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center fw-bold text-secondary mb-4">Upcoming Volunteer Events</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 text-center p-3">
+            <i class="fas fa-tree fa-3x text-success mb-3"></i>
+            <h5 class="fw-bold">Green Drive 2025</h5>
+            <p class="text-muted">Tree plantation campaign on Environment Day, June 5, 2025.</p>
+            <button class="btn btn-gradient-green btn-sm">Join</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 text-center p-3">
+            <i class="fas fa-broom fa-3x text-warning mb-3"></i>
+            <h5 class="fw-bold">Clean City Mission</h5>
+            <p class="text-muted">Street cleanup and waste awareness on July 12, 2025.</p>
+            <br>
+            <button class="btn btn-gradient-yellow btn-sm">Join</button>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 text-center p-3">
+            <i class="fas fa-heartbeat fa-3x text-danger mb-3"></i>
+            <h5 class="fw-bold">Health Awareness Camp</h5>
+            <p class="text-muted">Public health drive and free checkups on August 2, 2025.</p>
+            <button class="btn btn-gradient-red btn-sm">Join</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white">
+    <div class="container">
+      <h2 class="text-center fw-bold text-secondary mb-4">Top Volunteers</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-3 text-center">
+          <div class="volunteer-card">
+            <img src="https://via.placeholder.com/120" class="rounded-circle mb-3 shadow" alt="Volunteer">
+            <h6 class="fw-bold">Priya Sharma</h6>
+            <p class="small">50+ hours volunteered</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="volunteer-card">
+            <img src="https://via.placeholder.com/120" class="rounded-circle mb-3 shadow" alt="Volunteer">
+            <h6 class="fw-bold">Arjun Patel</h6>
+            <p class="small">45+ hours volunteered</p>
+          </div>
+        </div>
+        <div class="col-md-3 text-center">
+          <div class="volunteer-card">
+            <img src="https://via.placeholder.com/120" class="rounded-circle mb-3 shadow" alt="Volunteer">
+            <h6 class="fw-bold">Lakshmi Menon</h6>
+            <p class="small">42+ hours volunteered</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="modal fade" id="volunteerModal" tabindex="-1" aria-labelledby="volunteerModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="volunteerModalLabel">
+            <i class="fas fa-user-plus me-2"></i>Volunteer Registration
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="volunteerForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Full Name</label>
+                <input type="text" class="form-control" placeholder="Enter your name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control" placeholder="Enter your email" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone Number</label>
+                <input type="tel" class="form-control" placeholder="Enter your phone number" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">City / Municipality</label>
+                <input type="text" class="form-control" placeholder="Enter your city" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Area of Interest</label>
+                <select class="form-select" required>
+                  <option value="">Select an area</option>
+                  <option>Environmental Cleanups</option>
+                  <option>Public Awareness Campaigns</option>
+                  <option>Technical Support / IT</option>
+                  <option>Community Education</option>
+                  <option>Health & Safety</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Short Message</label>
+                <textarea class="form-control" rows="3" placeholder="Tell us why you want to volunteer"></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-success" form="volunteerForm">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/volunteers.js"></script>
+
+  <script>
+   
+    if (!requireAuth()) {
+      
+    }
+
+    document.getElementById('volunteerForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const formData = {
+        name: this.querySelector('input[placeholder*="name"]').value,
+        email: this.querySelector('input[placeholder*="email"]').value,
+        phone: this.querySelector('input[placeholder*="phone"]').value,
+        city: this.querySelector('input[placeholder*="city"]').value,
+        areaOfInterest: this.querySelector('select').value,
+        message: this.querySelector('textarea').value
+      };
+
+      try {
+        await registerVolunteer(formData);
+      } catch (error) {
+        console.error('Error registering volunteer:', error);
+      }
+    });
+  </script>
+</body>
+</html>
